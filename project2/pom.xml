@@ -1,0 +1,141 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>be.uliege.info0027</groupId>
+    <artifactId>deduplicator</artifactId>
+    <version>1.0</version>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>gitlab-maven</id>
+            <url>
+                https://gitlab.uliege.be/api/v4/projects/8360/packages/maven
+            </url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+
+        <!-- PROVIDED INTERFACES -->
+        <dependency>
+            <groupId>be.uliege.info0027</groupId>
+            <artifactId>filededup-interfaces</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <!-- OPENCV -->
+        <dependency>
+            <groupId>org.openpnp</groupId>
+            <artifactId>opencv</artifactId>
+            <version>4.9.0-0</version>
+        </dependency>
+
+    </dependencies>
+
+    <distributionManagement>
+
+        <repository>
+            <id>gitlab-maven</id>
+            <url>
+                https://gitlab.uliege.be/api/v4/projects/8360/packages/maven
+            </url>
+        </repository>
+
+        <snapshotRepository>
+            <id>gitlab-maven</id>
+            <url>
+                https://gitlab.uliege.be/api/v4/projects/8360/packages/maven
+            </url>
+        </snapshotRepository>
+
+    </distributionManagement>
+
+    <build>
+
+        <finalName>Deduplicator</finalName>
+
+        <plugins>
+
+            <!-- FAT JAR -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.6.0</version>
+
+                <configuration>
+
+                    <descriptorRefs>
+                        <descriptorRef>jar-with-dependencies</descriptorRef>
+                    </descriptorRefs>
+
+                    <finalName>Deduplicator</finalName>
+
+                    <appendAssemblyId>false</appendAssemblyId>
+
+                </configuration>
+
+                <executions>
+
+                    <execution>
+
+                        <id>make-assembly</id>
+
+                        <phase>package</phase>
+
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+
+                    </execution>
+
+                </executions>
+
+            </plugin>
+
+            <!-- COPY JAR TO PROJECT ROOT -->
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+
+                <executions>
+
+                    <execution>
+
+                        <phase>package</phase>
+
+                        <configuration>
+
+                            <target>
+
+                                <copy
+                                    file="${project.build.directory}/Deduplicator.jar"
+                                    tofile="${project.basedir}/Deduplicator.jar"/>
+
+                            </target>
+
+                        </configuration>
+
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+
+                    </execution>
+
+                </executions>
+
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>
